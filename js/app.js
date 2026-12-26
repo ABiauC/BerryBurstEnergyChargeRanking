@@ -162,6 +162,7 @@
       : pk.skillId === 21 ? `; 超能力屬性 ${s.psychicCount} 隻` : "";
     return `LV${s.level}; ${s.favoriteBerry ? "順果" : "非順果"}; 島嶼加成 ${s.islandBonus}%; 技能等級 LV${base.skillLevel}; 幫獎 ${s.hbTeam} 層; 全時最高活力; ${codes} 全邊角料; 睡眠 ${s.sleepHours} 小時${team}${isBerrySkill(pk) ? (s.teammateBerries ? "; 計入隊友樹果" : "; 不計隊友樹果") : ""}`;
   }
+  let chartCache = { key: "", node: null };
   function renderChart() {
     const pk = pkByKey(state.pk);
     const natures = C.NATURE_ORDER.filter((n) => state.natures.includes(n));
@@ -172,11 +173,16 @@
     const rows = C.rankAll(pk, state.settings, natures);
     const base = C.calc(pk, [], "勤奮", state.settings);
     const selKey = window.SkillChart.keyOf(state.my.subs, state.my.nature);
-    lastSvg = window.SkillChart.buildSVG({
-      pk, rows, natures, settings: state.settings, selKey, heat: state.heat,
-      subtitle: chartSubtitle(pk, base),
-      imgs: { logo: "img/logo/PokemonSleep.png", pk: pk.img, discord: "img/logo/Discord-Symbol-White.png" },
-    });
+    // 強度表圖的內容沒變時（只是切換分頁回來），直接沿用上次畫好的圖，不重新產生
+    const chartKey = JSON.stringify([pk.key, state.settings, natures, selKey, state.heat]);
+    const reuse = chartCache.key === chartKey && chartCache.node;
+    if (!reuse) {
+      lastSvg = window.SkillChart.buildSVG({
+        pk, rows, natures, settings: state.settings, selKey, heat: state.heat,
+        subtitle: chartSubtitle(pk, base),
+        imgs: { logo: "img/logo/PokemonSleep.png", pk: pk.img, discord: "img/logo/Discord-Symbol-White.png" },
+      });
+    }
     // 我的寶可夢
     const mine = rows.find((r) => window.SkillChart.keyOf(r.subs, r.nature) === selKey);
     const best = rows[0];
@@ -210,8 +216,11 @@
           <button class="plain" data-download="png">⬇️ 下載 PNG</button>
           <button class="plain" data-download="svg">⬇️ 下載 SVG</button>
         </div>
-        <div class="chart-wrap">${lastSvg}</div>
+        <div class="chart-wrap">${reuse ? "" : lastSvg}</div>
       </div>`;
+    const wrap = document.querySelector(".chart-wrap");
+    if (reuse) wrap.appendChild(chartCache.node);
+    else chartCache = { key: chartKey, node: wrap.firstElementChild };
   }
   async function downloadChart(kind, btn) {
     const pk = pkByKey(state.pk);
@@ -225,6 +234,7 @@
   }
 
   // ---- 分頁：幫手獎勵層數比較 ------------------------------------
+  let hbToken = 0;
   function renderHb() {
     const pk = pkByKey(state.pk);
     $("#controls").innerHTML = `<div class="ctl pk-pick" style="flex-basis:100%">${pkPickerHtml("pk", state.pk)}</div>` + pkOptionsHtml(pk) + filtersHtml();
@@ -244,6 +254,13 @@
       const arrow = h === 0 || d === 0 ? "" : d > 0 ? `<span class="up">▲${d}</span>` : `<span class="down">▼${-d}</span>`;
       return `<td class="heat ${h === sortH ? "sorted-col" : ""}"><b>${v.rank}</b> ${arrow}<br><span class="pct">${fmt(v.total)}</span></td>`;
     };
+    const rowHtml = (r) => {
+      const key = r.subs.join("|") + "#" + r.nature;
+      const gain = byHb[4].map.get(key).total / byHb[0].map.get(key).total - 1;
+      return `<tr><td class="l">${chipsHtml(r.subs)}</td><td class="l">${natHtml(r.nature)}</td>${HB.map((h) => cell(h, key)).join("")}<td class="pct">+${(gain * 100).toFixed(1)}%</td></tr>`;
+    };
+    // 先畫到目前畫面位置所需的列數（重新繪製時捲動位置才不會跳掉），其餘分批補上
+    const first = Math.min(list.length, Math.max(40, Math.ceil((window.scrollY + window.innerHeight) / 45) + 10));
     $("#app").innerHTML = `
       <div class="card">
         <h2>${esc(pk.name)} — 幫手獎勵 0～4 層的排名變化</h2>
@@ -252,13 +269,20 @@
           <thead><tr><th class="l">副技能</th><th class="l">個性</th>
             ${HB.map((h) => `<th class="sortable ${h === sortH ? "sorted" : ""}" data-sorthb="${h}">${h} 層<br><span class="pct">名次 / 分數</span></th>`).join("")}
             <th>0→4 層增加</th></tr></thead>
-          <tbody>${list.map((r) => {
-            const key = r.subs.join("|") + "#" + r.nature;
-            const gain = byHb[4].map.get(key).total / byHb[0].map.get(key).total - 1;
-            return `<tr><td class="l">${chipsHtml(r.subs)}</td><td class="l">${natHtml(r.nature)}</td>${HB.map((h) => cell(h, key)).join("")}<td class="pct">+${(gain * 100).toFixed(1)}%</td></tr>`;
-          }).join("")}</tbody>
+          <tbody id="hb-body">${list.slice(0, first).map(rowHtml).join("")}</tbody>
         </table>
       </div>`;
+    // 其餘的列分批補上：畫面先出現，不用等整張表（約 1 萬個元素）
+    const token = ++hbToken;
+    let i = first;
+    const step = () => {
+      if (token !== hbToken || state.tab !== "hb") return; // 已切換頁面或重新繪製
+      const body = document.getElementById("hb-body"); if (!body) return;
+      body.insertAdjacentHTML("beforeend", list.slice(i, i + 60).map(rowHtml).join(""));
+      i += 60;
+      if (i < list.length) requestAnimationFrame(step);
+    };
+    if (i < list.length) requestAnimationFrame(step);
   }
 
   // ---- 分頁：寶可夢互相比較 --------------------------------------
