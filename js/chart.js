@@ -109,7 +109,7 @@
     out.push(`<text x="${lx + 50}" y="34" font-size="19" font-weight="800" fill="#2b2f33">Pokémon Sleep 研究室</text>`);
     out.push(`<text x="${lx + 50}" y="51" font-size="13" fill="#8a9197">https://discord.gg/pokemon-sleep</text>`);
     out.push(`<text x="${rx}" y="86" font-size="20" font-weight="700" fill="#3a3f44">計算:</text>`);
-    out.push(`<text x="${lx}" y="86" font-size="18" fill="#2b2f33">SkillSetRanking 自行計算</text>`);
+    out.push(`<text x="${lx}" y="86" font-size="16" fill="#2b2f33">BerryBurstEnergyChargeRanking 自行計算</text>`);
     out.push(`<text x="${rx}" y="126" font-size="20" font-weight="700" fill="#3a3f44">遊戲資料:</text>`);
     out.push(`<text x="${lx}" y="126" font-size="18" fill="#2b2f33">RaenonX pks.raenonx.cc</text>`);
     out.push(`<line x1="0" y1="150" x2="${W}" y2="150" stroke="#e3e5e8" stroke-width="2"/>`);
