@@ -1,0 +1,23 @@
+{
+  "_說明": "每隻寶可夢的網站設定。新增寶可夢：在 raenonx_raw.json 加入基礎資料，再在這裡加一筆，然後執行 python tools/build_data.py",
+  "_group": "charge = 能量填充類, berry = 樹果遽增類, mythical = 幻獸",
+  "_pity": "技能保底幫忙次數（RaenonX 圖鑑 Pity Proc Help Count）",
+  "entries": [
+    {"key": "ampharos", "pokedexId": 181, "nameEn": "Ampharos", "img": "img/logo/Ampharos.png", "defaultSkillLevel": 7, "reference": "archive/Ampharos/summary_ampharos.csv", "pity": 57, "group": "charge"},
+    {"key": "espeon", "pokedexId": 196, "nameEn": "Espeon", "img": "img/logo/Espeon.png", "defaultSkillLevel": 7, "reference": "archive/Espeon/summary_Espeon.csv", "pity": 60, "group": "charge"},
+    {"key": "sudowoodo", "pokedexId": 185, "nameEn": "Sudowoodo", "img": "img/logo/sudowoodo.png", "defaultSkillLevel": 7, "reference": "archive/Sudowoodo/summary_Sudowoodo.csv", "pity": 36, "group": "charge"},
+    {"key": "noivern", "pokedexId": 715, "nameEn": "Noivern", "img": "img/logo/Noivern.png", "defaultSkillLevel": 7, "reference": "archive/Noivern/summary_noivern.csv", "pity": 53, "group": "charge"},
+    {"key": "golduck", "pokedexId": 55, "nameEn": "Golduck", "img": "img/logo/Golduck.png", "defaultSkillLevel": 7, "reference": "archive/Golduck/summary_Golduck.csv", "pity": 42, "group": "charge"},
+    {"key": "darkrai", "pokedexId": 491, "nameEn": "Darkrai", "img": "img/logo/Darkrai.png", "defaultSkillLevel": 7, "reference": "archive/Darkrai/summary_darkrai.csv", "referenceNote": "食材以 蘋蘋蘋 計算", "pity": 49, "group": "mythical"},
+    {"key": "mewtwo", "pokedexId": 150, "nameEn": "Mewtwo", "img": "img/logo/Mewtwo.png", "defaultSkillLevel": 6, "reference": "archive/Mewtwo/summary_mewtwo.csv", "referenceNote": "樹果領域以一週平均計入樹果分", "pity": 62, "group": "charge"},
+    {"key": "braviary", "pokedexId": 628, "nameEn": "Braviary", "img": "img/logo/Braviary.png", "defaultSkillLevel": 6, "reference": "archive/Braviary/summary_braviary.csv", "pity": 60, "group": "berry"},
+    {"key": "sceptile", "pokedexId": 254, "nameEn": "Sceptile", "img": "img/logo/Sceptile.png", "defaultSkillLevel": 6, "reference": "archive/Sceptile/summary_sceptile.csv", "pity": 62, "group": "berry"},
+    {"key": "infernape", "pokedexId": 392, "nameEn": "Infernape", "img": "img/logo/Infernape.png", "defaultSkillLevel": 6, "reference": "archive/Infernape/summary_infernape.csv", "pity": 60, "group": "berry"},
+    {"key": "mimikyu", "pokedexId": 778, "nameEn": "Mimikyu", "img": "img/logo/Mimikyu.png", "defaultSkillLevel": 6, "reference": "archive/Mimikyu/summary_mimikyu.csv", "pity": 57, "group": "berry"},
+    {"key": "latios", "pokedexId": 381, "nameEn": "Latios", "img": "img/logo/Latios.png", "defaultSkillLevel": 6, "reference": "archive/Latios/summary_latios.csv", "pity": 51, "group": "berry"},
+    {"key": "cresselia", "pokedexId": 488, "nameEn": "Cresselia", "img": "img/logo/Cresselia.png", "defaultSkillLevel": 6, "reference": "archive/Cresselia/summary_cresselia.csv", "referenceNote": "活力回復的價值以校正值估計", "pity": 62, "group": "berry"},
+    {"key": "mew_ss", "pokedexId": 151, "nameEn": "Mew (Charge S)", "nameOverride": "夢幻（能量填充S）", "img": "img/logo/Mew.png", "defaultSkillLevel": 7, "skillOverride": 5, "skillRateMult": 1.6, "reference": "archive/Mew/summary_mew_chargess.csv", "referenceNote": "十項全能→能量填充S；食材 蔥蔥蔥", "pity": 49, "group": "mythical"},
+    {"key": "mew_sm", "pokedexId": 151, "nameEn": "Mew (Charge M)", "nameOverride": "夢幻（能量填充M）", "img": "img/logo/Mew.png", "defaultSkillLevel": 7, "skillOverride": 2, "skillRateMult": 1, "reference": "archive/Mew/summary_mew_chargesm.csv", "referenceNote": "十項全能→能量填充M；食材 蔥蔥蔥", "pity": 49, "group": "mythical"},
+    {"key": "mew_bb", "pokedexId": 151, "nameEn": "Mew (Berry Burst)", "nameOverride": "夢幻（樹果遽增）", "img": "img/logo/Mew.png", "defaultSkillLevel": 6, "skillOverride": 20, "skillRateMult": 0.7111111111111111, "reference": "archive/Mew/summary_mew_berryburst.csv", "referenceNote": "十項全能→樹果遽增；食材 蔥蔥蔥", "pity": 49, "group": "mythical"}
+  ]
+}
